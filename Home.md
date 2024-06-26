@@ -1,5 +1,4 @@
 ### Welcome to the ancSpawners wiki!
-For Turkish wiki please click here.
 
 
 ancSpawners is a state-of-the-art and well-maintained Spawner plugin, adds new functionalities to the regular Minecraft spawners and makes them simply awesome.
