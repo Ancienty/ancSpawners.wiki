@@ -44,19 +44,19 @@ You must have these plugins for the plugin to work:
 
 # How to Add New Spawners
 To add new spawners, open the config.yml file located in the plugins/ancSpawners/ directory. Under the spawners: section, add a new entry for your spawner. For example:
-> `spawners:
-  example:
-    name: "&9&lExample Spawner &8-- &7Spawner"
-    lore:
-      - ""
-      - '&6www.example.com'
-      - '&a Example Spawner.'
-      - ""
-    spawnerInfo:
-      mode: ENTITY
-      material: ZOMBIE
-      range: 16
-      delay: 8
+`spawners:  
+  example:  
+    name: "&9&lExample Spawner &8-- &7Spawner"  
+    lore:  
+      - ""  
+      - '&6www.example.com'  
+      - '&a Example Spawner.'  
+      - ""  
+    spawnerInfo:  
+      mode: ENTITY  
+      material: ZOMBIE  
+      range: 16  
+      delay: 8  
 `
 
 Save the config.yml file and reload the plugin configuration using the command /ancspawners reload or restart the server. Your new spawner will now be available.
