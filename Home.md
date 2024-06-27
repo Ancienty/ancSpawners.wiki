@@ -28,8 +28,9 @@ Please click on which topic you wish to learn about.
 > * [Supported plugin list.](test.com)
 > * [Converting from a different plugin.](test.com)
 
-
-.
+<br/>
+<br/>
+<br/>
 
 # Installing the Plugin
 To install the ancSpawners plugin, first, download the latest version from BBB, SpigotMC or ancplugins.com. Place the downloaded .jar file into your server's plugins directory. Restart your Minecraft server to load the plugin. Once the server restarts, check the console for messages indicating that the plugin has loaded successfully. This confirms the installation is complete.
@@ -40,32 +41,39 @@ You must have these plugins for the plugin to work:
 - NBT-API
 - (optional) DecentHolograms
 
-
+<br/>
+<br/>
+<br/>
 
 # How to Add New Spawners
 To add new spawners, open the config.yml file located in the plugins/ancSpawners/ directory. Under the spawners: section, add a new entry for your spawner. For example:
-`spawners:<br/>
-  example:<br/>
-    name: "&9&lExample Spawner &8-- &7Spawner"<br/>
-    lore:<br/>
-      - ""<br/>
-      - '&6www.example.com'<br/>
-      - '&a Example Spawner.'<br/>
-      - ""<br/>
-    spawnerInfo:<br/>
-      mode: ENTITY<br/>
-      material: ZOMBIE<br/>
-      range: 16<br/>
-      delay: 8<br/>
-`
+```
+spawners:
+  example:
+    name: "&9&lExample Spawner &8-- &7Spawner"
+    lore:
+      - ""
+      - '&6www.example.com'
+      - '&a Example Spawner.'
+      - ""
+    spawnerInfo:
+      mode: ENTITY
+      material: ZOMBIE
+      range: 16
+      delay: 8
+```
 
 Save the config.yml file and reload the plugin configuration using the command /ancspawners reload or restart the server. Your new spawner will now be available.
 
+<br/>
+<br/>
+<br/>
 
 # How to Add Item Spawners
 To add item spawners, open the config.yml file located in the plugins/ancSpawners/ directory. Under the spawners: section, add a new entry for your item spawner. For example:
 
-`spawners:
+```
+spawners:
   diamond:
     name: "&b&lDiamond &8-- &7Spawner"
     lore:
@@ -84,14 +92,18 @@ To add item spawners, open the config.yml file located in the plugins/ancSpawner
           - ""
           - "&7This is a very cool diamond!"
           - ""
-`
+```
 
 Save the config.yml file and reload the plugin configuration using the command /ancspawners reload or restart the server. Your new item spawner will now be available.
 
+<br/>
+<br/>
+<br/>
 
 # How to Edit Storage Limits
 To edit storage limits, open the config.yml file located in the plugins/ancSpawners/ directory. Under the storage-limit: section, adjust the storage limits as needed:
-`storage-limit:
+```
+storage-limit:
   enabled: true
   default: 2000
   xpLimit: 10000
@@ -99,29 +111,39 @@ To edit storage limits, open the config.yml file located in the plugins/ancSpawn
     ancspawners-storage1: 5000
     ancspawners-storage2: 10000
     ancspawners-storage3: 20000
-`
+```
+
 Save the config.yml file and reload the plugin configuration using the command /ancspawners reload or restart the server. Your new storage limits will now be in effect.
 
 If a player has the permission "ancspawners-storage1", then they will have 5,000 storage, if they have the permission "ancspawners-storage2", they will have 10,000. You may add as many permissions as you want as long as they're in an ascending order.
 
+<br/>
+<br/>
+<br/>
 
 # How to Enable Auto Kill for Everyone
 To enable auto kill for everyone, open the config.yml file located in the plugins/ancSpawners/ directory. Under the auto-kill: section, set force to true:
 
-`auto-kill:
+```
+auto-kill:
   enabled: true
   force: true
   loottable-only-autokill: true
-  permission: ancspawners.autokill`
+  permission: ancspawners.autokill
+  ```
 
 Save the config.yml file and reload the plugin configuration using the command /ancspawners reload or restart the server. Auto kill will now be enabled for everyone.
 
+<br/>
+<br/>
+<br/>
 
 # How to Support Vanilla Spawners
 To support vanilla spawners, open the config.yml file located in the plugins/ancSpawners/ directory. Under the vanilla-spawner-support: section, set enabled to true:
 
-`vanilla-spawner-support:
+```
+vanilla-spawner-support:
   enabled: true
-`
+```
 
 Save the config.yml file and reload the plugin configuration using the command /ancspawners reload or restart the server. Vanilla spawner support will now be enabled.
