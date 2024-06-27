@@ -10,6 +10,8 @@ You can learn how to set up the plugin correctly using the links below. If you w
 Please click on which topic you wish to learn about.
 
 > * [Installing the plugin.](#installing-the-plugin)
+<br/>
+
 > * [How to add new spawners?](#how-to-add-new-spawners)
 > * [How to add item spawners?](#how-to-add-item-spawners)
 > * [How to edit storage limits?](#how-to-edit-storage-limits)
@@ -29,9 +31,11 @@ Please click on which topic you wish to learn about.
 > * [How to configure spawner range and delay?](#how-to-configure-spawner-range-and-delay)
 > * [How to enable/disable break spawners permission?](#how-to-enable-disable-break-spawners-permission)
 <br/>
+
 > * [How to reset the plugin?](#how-to-reset-the-plugin)
 > * [How to add a new language?](#how-to-add-a-new-language)
 <br/>
+
 > * [Supported plugin list.](#supported-plugin-list)
 > * [Converting from a different plugin.](#converting-from-a-different-plugin)
 
