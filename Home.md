@@ -4,7 +4,6 @@
 ancSpawners is a state-of-the-art and well-maintained Spawner plugin, adds new functionalities to the regular Minecraft spawners and makes them simply awesome.
 
 You can learn how to setup the plugin correctly using the links below, if you want something else to be added to the wiki, please contact me through Discord.
-testasd
 
 ***
 
@@ -45,7 +44,7 @@ You must have these plugins for the plugin to work:
 
 # How to Add New Spawners
 To add new spawners, open the config.yml file located in the plugins/ancSpawners/ directory. Under the spawners: section, add a new entry for your spawner. For example:
-`spawners:
+> `spawners:
   example:
     name: "&9&lExample Spawner &8-- &7Spawner"
     lore:
