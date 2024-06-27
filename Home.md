@@ -4,7 +4,7 @@
 ancSpawners is a state-of-the-art and well-maintained Spawner plugin, adds new functionalities to the regular Minecraft spawners and makes them simply awesome.
 
 You can learn how to setup the plugin correctly using the links below, if you want something else to be added to the wiki, please contact me through Discord.
-
+test
 
 ***
 
