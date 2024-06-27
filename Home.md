@@ -1,8 +1,9 @@
+
 ### Welcome to the ancSpawners wiki!
 
-ancSpawners is a state-of-the-art and well-maintained Spawner plugin, adds new functionalities to the regular Minecraft spawners and makes them simply awesome.
+ancSpawners is a state-of-the-art and well-maintained Spawner plugin, adding new functionalities to the regular Minecraft spawners and making them simply awesome.
 
-You can learn how to setup the plugin correctly using the links below, if you want something else to be added to the wiki, please contact me through Discord.
+You can learn how to set up the plugin correctly using the links below. If you want something else to be added to the wiki, please contact me through Discord.
 
 ***
 
@@ -18,11 +19,22 @@ Please click on which topic you wish to learn about.
 > * [How to increase max level of a spawner?](#how-to-increase-max-level-of-a-spawner)
 > * [How to enable/disable holograms?](#how-to-enable-disable-holograms)
 > * [How to create custom loottables?](#how-to-create-custom-loottables)
-> * [How to setup sell multipliers?](#how-to-setup-sell-multipliers)
+> * [How to set up sell multipliers?](#how-to-setup-sell-multipliers)
+> * [How to enable/disable friends module?](#how-to-enable-disable-friends-module)
+> * [How to configure spawner drop chances?](#how-to-configure-spawner-drop-chances)
+> * [How to enable/disable permission-based XP?](#how-to-enable-disable-permission-based-xp)
+> * [How to enable/disable auto pickup?](#how-to-enable-disable-auto-pickup)
+> * [How to configure auto-kill?](#how-to-configure-auto-kill)
+> * [How to configure spawner level limits?](#how-to-configure-spawner-level-limits)
+> * [How to configure spawner range and delay?](#how-to-configure-spawner-range-and-delay)
+> * [How to enable/disable break spawners permission?](#how-to-enable-disable-break-spawners-permission)
+<br/>
 > * [How to reset the plugin?](#how-to-reset-the-plugin)
 > * [How to add a new language?](#how-to-add-a-new-language)
+<br/>
 > * [Supported plugin list.](#supported-plugin-list)
 > * [Converting from a different plugin.](#converting-from-a-different-plugin)
+
 
 <br/>
 <br/>
@@ -415,3 +427,174 @@ storage-limit:
 - **permissions:** Define custom permissions and their corresponding storage limits. For example, a player with the `ancspawners-storage1` permission will have a storage limit of 5000 items.
 
 Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. The new storage limits will now be in effect.
+
+<br/>
+<br/>
+<br/>
+
+# How to Support Vanilla Spawners
+To support vanilla spawners, open the `config.yml` file located in the `plugins/ancSpawners/` directory. Under the `vanilla-spawner-support:` section, set `enabled` to `true`:
+
+```
+vanilla-spawner-support:
+  enabled: true
+```
+
+### Explanation:
+- **enabled:** Set to `true` to enable support for vanilla spawners. When enabled, breaking a vanilla spawner will convert it to an ancSpawners spawner if a match is found.
+
+Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. Vanilla spawner support will now be enabled.
+
+<br/>
+<br/>
+<br/>
+
+# How to Enable/Disable Title Messages
+To enable or disable title messages for spawners, open the `config.yml` file located in the `plugins/ancSpawners/` directory. Under the `title-messages:` section, set `money-title` and `xp-title` to `true` or `false`:
+
+```
+title-messages:
+  money-title: true
+  xp-title: true
+```
+
+### Explanation:
+- **money-title:** Set to `true` to enable title messages when players sell items from spawner storage. Set to `false` to disable these messages.
+- **xp-title:** Set to `true` to enable title messages when players take XP from spawners. Set to `false` to disable these messages.
+
+Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. The title message settings will now be in effect.
+
+<br/>
+<br/>
+<br/>
+
+# How to Enable/Disable Friends Module
+To enable or disable the friends module for spawners, open the `config.yml` file located in the `plugins/ancSpawners/` directory. Under the `friends:` section, set `enabled` to `true` or `false`:
+
+```
+friends:
+  enabled: true
+  permission: ancspawners.friends
+```
+
+### Explanation:
+- **enabled:** Set to `true` to enable the friends module. Set to `false` to disable it.
+- **permission:** The permission required for players to add friends to their spawners.
+
+Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. The friends module settings will now be in effect.
+
+<br/>
+<br/>
+<br/>
+
+# How to Configure Spawner Drop Chances
+To configure the drop chances for spawners, open the `config.yml` file located in the `plugins/ancSpawners/` directory. Under the `spawner-drop-chance:` section, you can set the default drop chance and define custom permissions for different drop chances:
+
+```
+spawner-drop-chance:
+  default: 100
+  permissions:
+    ancspawners-drop1: 50
+    ancspawners-drop2: 75
+```
+
+### Explanation:
+- **default:** The default drop chance (in percentage) for players without any special permissions. For example, if set to 100, players have a 100% chance of getting the spawner when breaking it.
+- **permissions:** Define custom permissions and their corresponding drop chances. For example, a player with the `ancspawners-drop1` permission will have a 50% chance of getting the spawner when breaking it.
+
+Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. The new spawner drop chances will now be in effect.
+
+<br/>
+<br/>
+<br/>
+
+# How to Enable/Disable Permission-Based XP
+To enable or disable permission-based XP for spawners, open the `config.yml` file located in the `plugins/ancSpawners/` directory. Under the `permission-based-xp:` section, set `enabled` to `true` or `false`:
+
+```
+permission-based-xp:
+  enabled: false
+  permission: ancspawners.getxp
+```
+
+### Explanation:
+- **enabled:** Set to `true` to enable permission-based XP. Set to `false` to disable it.
+- **permission:** The permission required for players to store XP in spawners. When enabled, players without this permission will have their XP deleted instead of stored.
+
+Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. The permission-based XP settings will now be in effect.
+
+<br/>
+<br/>
+<br/>
+
+# How to Enable/Disable Auto Pickup
+To enable or disable auto pickup for spawners, open the `config.yml` file located in the `plugins/ancSpawners/` directory. Under the `auto-pickup:` section, set `enabled` to `true` or `false`:
+
+```
+auto-pickup:
+  enabled: false
+  permission: ancspawners.autopickup
+```
+
+### Explanation:
+- **enabled:** Set to `true` to enable auto pickup for spawners. Set to `false` to disable it.
+- **permission:** The permission required for players to automatically pick up spawners when they drop. Players without this permission will not have spawners automatically added to their inventory.
+
+Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. The auto pickup settings will now be in effect.
+
+<br/>
+<br/>
+<br/>
+
+# How to Configure Auto-Kill
+To configure the auto-kill feature for spawners, open the `config.yml` file located in the `plugins/ancSpawners/` directory. Under the `auto-kill:` section, you can enable or disable auto-kill and set related options:
+
+```
+auto-kill:
+  enabled: true
+  force: true
+  loottable-only-autokill: true
+  permission: ancspawners.autokill
+```
+
+### Explanation:
+- **enabled:** Set to `true` to enable the auto-kill feature. Set to `false` to disable it.
+- **force:** Set to `true` to force auto-kill on all spawners. Players will not be able to turn off auto-kill.
+- **loottable-only-autokill:** When set to `true`, only the custom loottables will be used for entities killed by auto-kill. Entities killed by players will not drop items from the custom loottables.
+- **permission:** The permission required for players to toggle the auto-kill feature on their spawners.
+
+Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. The auto-kill settings will now be in effect.
+
+<br/>
+<br/>
+<br/>
+
+# How to Configure Spawner Level Limits
+To configure the maximum level for spawners, open the `config.yml` file located in the `plugins/ancSpawners/` directory. Under the `spawner-level-limit:` section, set `level-limit` to your desired value:
+
+```
+spawner-level-limit:
+  level-limit: 60
+```
+
+### Explanation:
+- **level-limit:** This setting determines the maximum level a spawner can be upgraded to. The default value is 60, but you can set it to any value you prefer.
+
+Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. The new maximum spawner level will now be in effect.
+
+<br/>
+<br/>
+<br/>
+
+# How to Enable/Disable Break Spawners Permission
+To enable or disable the permission for breaking spawners, open the `config.yml` file located in the `plugins/ancSpawners/` directory. Under the `break-spawners:` section, set the `permission` to your desired value:
+
+```
+break-spawners:
+  permission: ancspawners.breakallspawners
+```
+
+### Explanation:
+- **permission:** This setting specifies the permission required for players to break spawners that they did not place. Players with this permission can break any spawner.
+
+Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. The new break spawners permission setting will now be in effect.
