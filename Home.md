@@ -26,9 +26,6 @@ Please click on which topic you wish to learn about.
 > * [How to configure spawner drop chances?](#how-to-configure-spawner-drop-chances)
 > * [How to enable/disable permission-based XP?](#how-to-enabledisable-permission-based-xp)
 > * [How to enable/disable auto pickup?](#how-to-enabledisable-auto-pickup)
-> * [How to configure auto-kill?](#how-to-configure-auto-kill)
-> * [How to configure spawner level limits?](#how-to-configure-spawner-level-limits)
-> * [How to configure spawner range and delay?](#how-to-configure-spawner-range-and-delay)
 > * [How to enable/disable break spawners permission?](#how-to-enabledisable-break-spawners-permission)
 <br/>
 
@@ -81,7 +78,7 @@ spawners:
 - **lore:** The description or lore of the spawner, which appears in the item tooltip.
 - **mode:** The type of spawner, which can be `ENTITY` for mob spawners or `ITEM` for item spawners.
 - **material:** The type of entity or item that the spawner will generate.
-- **range:** The range within which the spawner will activate and spawn entities or items.
+- **range:** The player range around the spawner, if there is no players in this range, it will not work.
 - **delay:** The delay (in seconds) between spawns.
 
 Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. Your new spawner will now be available.
@@ -120,7 +117,7 @@ spawners:
 - **lore:** The description or lore of the item spawner, which appears in the item tooltip.
 - **mode:** Set to `ITEM` to indicate this is an item spawner.
 - **material:** The type of item that the spawner will generate.
-- **range:** The range within which the spawner will activate and spawn items.
+- **range:** The player range around the spawner, if there is no players in this range, it will not work.
 - **delay:** The delay (in seconds) between spawns.
 - **details:** Additional information about the item being spawned, including its name and lore.
 
@@ -175,7 +172,7 @@ auto-kill:
 - **loottable-only-autokill:** Set to `true` to apply custom loottables only to entities killed by the auto-kill feature.
 - **permission:** The permission required to toggle the auto-kill feature if `force` is set to `false`.
 
-Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. Auto kill will now be enabled for everyone.
+Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. Auto kill will now be enabled for everyone. Please note that this will not work for spawners placed before the `force: true` setting.
 
 <br/>
 <br/>
@@ -193,7 +190,7 @@ vanilla-spawner-support:
 ### Explanation:
 - **enabled:** Set to `true` to enable support for vanilla spawners. This allows the plugin to integrate with standard Minecraft spawners.
 
-Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. Vanilla spawner support will now be enabled.
+Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. Vanilla spawner support will now be enabled. When a spawner found on the vanilla world is broken, the player will get the corresponding ancSpawner defined in the `config.yml`.
 
 <br/>
 <br/>
@@ -247,21 +244,14 @@ To enable or disable holograms for spawners, open the `config.yml` file located 
 hologram:
   enabled: true
   hologram-height: 2.85
-  positive-hologram-x: 0.5
-  negative-hologram-x: -0.5
-  positive-hologram-z: 0.5
-  negative-hologram-z: -0.5
 ```
 
 ### Explanation:
 - **enabled:** Set to `true` to enable holograms for spawners. Set to `false` to disable holograms.
 - **hologram-height:** The height at which the hologram will be displayed above the spawner.
-- **positive-hologram-x:** Adjusts the horizontal position of the hologram in the positive x-direction.
-- **negative-hologram-x:** Adjusts the horizontal position of the hologram in the negative x-direction.
-- **positive-hologram-z:** Adjusts the horizontal position of the hologram in the positive z-direction.
-- **negative-hologram-z:** Adjusts the horizontal position of the hologram in the negative z-direction.
 
 Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. The hologram settings will now be in effect.
+**NOTE:** This requires DecentHolograms plugin to be installed and working.
 
 <br/>
 <br/>
@@ -272,28 +262,24 @@ Save the `config.yml` file and reload the plugin configuration using the command
 To create custom loottables for spawners, you will need to create a loottable file in the `plugins/ancSpawners/loottables/` directory. Here is an example of how to create a custom loottable:
 
 1. Navigate to the `plugins/ancSpawners/loottables/` directory.
-2. Create a new file with a `.yml` extension, for example, `zombie_loot.yml`.
+2. Create a new file with a `.yml` extension, for example, `zombie.yml`.
 3. Define the loottable in the new file. For example:
 
 ```
-zombie:
-  items:
-    - type: ROTTEN_FLESH
-      amount: 1-3
-      chance: 100
-    - type: IRON_INGOT
-      amount: 1
-      chance: 5
-  xp: 5-10
+drops:
+  itemDrops:
+  - ROTTEN_FLESH:67:1-2
+  xpDrops: 5-5
+  xpDropChance: 100
 ```
 
 ### Explanation:
-- **type:** The type of item that will be dropped.
-- **amount:** The amount range of the item that will be dropped.
-- **chance:** The percentage chance of the item being dropped.
-- **xp:** The range of XP that will be dropped.
+- **itemDrops:** `ROTTEN_FLESH` is the item name. `67` is the chance for this item to be dropped. `1-2` is the amount range for the item.
+- **xpDrops:** The range of XP that will be dropped.
+- **xpDropChance:** The chance of XP dropping.
 
-Save the loottable file and restart the server. Your custom loottable will now be used for the specified spawner.
+Save the loottable file and use the command `/ancspawners reload`. Your custom loottable will now be used for the specified entity.
+**NOTE:** The file name should only be the entity name you wish to add custom loottable for, example: `zombie.yml`, `creeper.yml`, `skeleton.yml` etc.
 
 <br/>
 <br/>
@@ -327,8 +313,9 @@ To reset the ancSpawners plugin, you need to delete the plugin's data files and 
 
 1. Stop your Minecraft server.
 2. Navigate to the `plugins/ancSpawners/` directory on your server.
-3. Delete the `config.yml`, `lang_en.yml`, and any other configuration or data files related to ancSpawners.
-4. Start your Minecraft server again.
+3. Delete the `database.db` file, (optional) you can also delete `config.yml` and `lang_en.yml` files.
+4. If you have spawners placed on your world, you have to delete your world files as well.
+5. Start your Minecraft server again.
 
 The plugin will recreate the default configuration files upon startup. You can then reconfigure the plugin as needed.
 
@@ -344,19 +331,18 @@ To add a new language to the ancSpawners plugin, follow these steps:
 
 1. Navigate to the `plugins/ancSpawners/` directory on your server.
 2. Locate the `lang` folder. Inside, you will find the existing language files such as `lang_en.yml`.
-3. Create a new language file by copying an existing one, for example, `lang_en.yml`. Rename the copied file to the language code you want to add, for example, `lang_es.yml` for Spanish.
-4. Open the new language file with a text editor and translate all the messages to the desired language.
-5. Save the new language file.
+3. Go into `lang_en.yml` and start translating the messages, **DO NOT** create a new lang file.
+4. Save the language file.
 
 Next, open the `config.yml` file located in the `plugins/ancSpawners/` directory. Under the `config:` section, set the `lang` parameter to the new language code:
 
 ```
 config:
-  lang: es
+  lang: en
 ```
 
 ### Explanation:
-- **lang:** This setting specifies the language file to be used. Set it to the language code of the new language file you created.
+- **lang:** This setting specifies the language file to be used. Only supports `en` and `tr`.
 
 Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. The plugin will now use the new language.
 
@@ -371,9 +357,16 @@ The ancSpawners plugin works best when used with certain other plugins. Here is 
 ### Required Plugins:
 1. **Vault:** Provides a bridge for different economy plugins.
 2. **NBT-API:** Allows the use of NBT data in Minecraft plugins.
+3. **Any economy:** Any economy plugin supported by Vault is a must.
 
 ### Optional Plugins:
 1. **DecentHolograms:** Used for displaying holograms above spawners. Required if you want to enable the hologram feature.
+
+### Supported Plugins:
+1. **WorldGuard:** Place permission checks
+2. **Towny** Place permission checks
+3. **GriefPrevention** Place permission checks
+4. **SuperiorSkyblock2** Place permission checks
 
 Make sure these plugins are installed and configured properly for ancSpawners to function correctly. You can download these plugins from their respective sources and place the .jar files in your server's plugins directory. Restart your server after adding these plugins to ensure they are loaded correctly.
 
@@ -396,58 +389,15 @@ Download the latest version of ancSpawners from the official source. Place the d
 
 ### Step 4: Configure ancSpawners
 Open the `config.yml` file located in the `plugins/ancSpawners/` directory. Configure the plugin settings according to your preferences. Make sure to add any custom spawners or settings that were previously used in the old plugin.
+**NOTE:** You **must** enable `vanilla-spawner-support`.
 
-### Step 5: Transfer Data (If Applicable)
-If your old plugin supported exporting spawner data, you can use that data to populate the ancSpawners configuration. This may require manual editing of the configuration files or using a conversion tool if available.
+### Step 5: Break and Place Your Spawners
+Since most plugins do not have any `database.db` files, ancSpawners does not support full automatic conversion. Players/Staff will have to break the old spawners to get the corresponding ancSpawners given to them. This step will make sure that all spawners are converted to ancSpawners.
 
 ### Step 6: Test the New Setup
 Start your server and test the new ancSpawners setup to ensure everything is working as expected. Check the console for any error messages and verify that all spawners are functioning correctly.
 
 By following these steps, you can smoothly transition from a different spawner plugin to ancSpawners.
-
-<br/>
-<br/>
-<br/>
-
-
-# How to Edit Storage Limits
-To edit storage limits for spawners, open the `config.yml` file located in the `plugins/ancSpawners/` directory. Under the `storage-limit:` section, adjust the storage limits as needed:
-
-```
-storage-limit:
-  enabled: true
-  default: 2000
-  xpLimit: 10000
-  permissions:
-    ancspawners-storage1: 5000
-    ancspawners-storage2: 10000
-    ancspawners-storage3: 20000
-```
-
-### Explanation:
-- **enabled:** Set to `true` to enable storage limits for spawners.
-- **default:** The default storage limit for players without any special permissions.
-- **xpLimit:** The maximum amount of XP that can be stored in a spawner.
-- **permissions:** Define custom permissions and their corresponding storage limits. For example, a player with the `ancspawners-storage1` permission will have a storage limit of 5000 items.
-
-Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. The new storage limits will now be in effect.
-
-<br/>
-<br/>
-<br/>
-
-# How to Support Vanilla Spawners
-To support vanilla spawners, open the `config.yml` file located in the `plugins/ancSpawners/` directory. Under the `vanilla-spawner-support:` section, set `enabled` to `true`:
-
-```
-vanilla-spawner-support:
-  enabled: true
-```
-
-### Explanation:
-- **enabled:** Set to `true` to enable support for vanilla spawners. When enabled, breaking a vanilla spawner will convert it to an ancSpawners spawner if a match is found.
-
-Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. Vanilla spawner support will now be enabled.
 
 <br/>
 <br/>
@@ -545,46 +495,6 @@ auto-pickup:
 - **permission:** The permission required for players to automatically pick up spawners when they drop. Players without this permission will not have spawners automatically added to their inventory.
 
 Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. The auto pickup settings will now be in effect.
-
-<br/>
-<br/>
-<br/>
-
-# How to Configure Auto-Kill
-To configure the auto-kill feature for spawners, open the `config.yml` file located in the `plugins/ancSpawners/` directory. Under the `auto-kill:` section, you can enable or disable auto-kill and set related options:
-
-```
-auto-kill:
-  enabled: true
-  force: true
-  loottable-only-autokill: true
-  permission: ancspawners.autokill
-```
-
-### Explanation:
-- **enabled:** Set to `true` to enable the auto-kill feature. Set to `false` to disable it.
-- **force:** Set to `true` to force auto-kill on all spawners. Players will not be able to turn off auto-kill.
-- **loottable-only-autokill:** When set to `true`, only the custom loottables will be used for entities killed by auto-kill. Entities killed by players will not drop items from the custom loottables.
-- **permission:** The permission required for players to toggle the auto-kill feature on their spawners.
-
-Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. The auto-kill settings will now be in effect.
-
-<br/>
-<br/>
-<br/>
-
-# How to Configure Spawner Level Limits
-To configure the maximum level for spawners, open the `config.yml` file located in the `plugins/ancSpawners/` directory. Under the `spawner-level-limit:` section, set `level-limit` to your desired value:
-
-```
-spawner-level-limit:
-  level-limit: 60
-```
-
-### Explanation:
-- **level-limit:** This setting determines the maximum level a spawner can be upgraded to. The default value is 60, but you can set it to any value you prefer.
-
-Save the `config.yml` file and reload the plugin configuration using the command `/ancspawners reload` or restart the server. The new maximum spawner level will now be in effect.
 
 <br/>
 <br/>
